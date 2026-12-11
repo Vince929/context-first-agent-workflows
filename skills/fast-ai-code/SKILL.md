@@ -44,6 +44,17 @@ After understanding the scope, take the first option that fully works:
 ## Checks and validation
 
 - New non-trivial logic (a branch, loop, parser, money or security path, or a whole new script or app) leaves one small test or assert-based self-check. Reuse existing test conventions and extend a relevant test when possible; do not introduce a framework or a broad suite. Trivial changes need no new test.
+
+### Test necessity and quality
+
+Write the fewest tests that protect distinct, valuable behavior; do not chase test counts or coverage percentages.
+
+- Prioritize public contracts, authorization and security, money, data integrity and migrations, concurrency, failure recovery, and one minimal regression case for a fixed bug. Skip trivial accessors, pass-through calls, and behavior already supplied and tested by the framework or library.
+- Before adding a case, search the owning module's existing tests for the same behavior and fixtures. Extend or parameterize the strongest relevant case instead of copying Arrange/Act/Assert into another case or file. Cover a behavior at the cheapest level that can detect its failure; add another layer only when it protects a different contract or integration risk.
+- Assert observable outcomes and boundary contracts, not implementation structure. Do not assert private call sequences, Widget/DOM trees, exact colors, fonts or spacing, or raw configuration/YAML/shell text unless that detail is an explicit requirement. When configuration semantics matter, parse the structure or exercise its validator rather than depending on formatting and ordering.
+- Mock only external, slow, or nondeterministic boundaries. Do not recreate the whole implementation in fakes or duplicate the same mock setup across suites when a small shared fixture is enough.
+- Use table-driven cases or `subTest` for input and environment variants, but keep one clear failure reason per test. Do not combine unrelated behaviors merely to reduce the number of test cases or files.
+- A behavior-preserving refactor should not require expectation changes. If it does, first confirm that behavior is unchanged, then replace implementation-coupled assertions; never remove contract, security, payment, concurrency, or data-integrity protection merely to make a test pass.
 - Leaving a runnable check is not the same as executing it. Do not run build, tests, lint, formatting, services, or simulation loops by default; run relevant checks when the user requests validation. A local green result does not replace target-environment validation with real credentials, devices, data, permissions, network dependencies, or deployment configuration.
 - Re-read the edited area once. When the user supplies a real build, runtime, or test failure, read the smallest necessary context and make a targeted repair.
 - Never bypass hooks, weaken checks, hard-code secrets, or modify unrelated configuration merely to make validation appear successful.
