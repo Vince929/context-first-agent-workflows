@@ -6,19 +6,17 @@
 
 Coding Agent 通常不慢在生成代码，而是慢在生成**正确改动之前**。在写代码前，它需要支付一笔**上下文税**（Context Tax）：找到需求所属的业务模块、追踪当前生效的主链路、排除相似但无关的实现，并确定必须如何验证。
 
-Context-First 通过三层机制降低这笔上下文税：
+Context-First 通过两层机制降低这笔上下文税：
 
 1. **结构**：用 `app + modules + tools` 让业务上下文局部化；
-2. **导航**：用精炼的 `PROJECT-MAP.md` 降低进入陌生仓库时的冷启动成本；
-3. **执行**：由人作目标与取舍决策，AI 在最小真实上下文中完成最小、可验证的正确改动。
+2. **执行**：由人作目标与取舍决策，AI 在最小真实上下文中完成最小、可验证的正确改动。
 
 目标不是让模型吐出 token 更快，而是让 Agent 读取**更少无关代码**、减少无关改动和返工回合，并更快到达能提供真实证据的验证环境。
 
-## 三层模型
+## 两层模型
 
 ```text
 用户目标
-  -> PROJECT-MAP.md 选择源码入口和业务模块
   -> app + modules + tools 确定局部代码边界
   -> 最小上下文执行产生最小正确改动
   -> 真实环境验证为下一轮修复提供证据
@@ -27,31 +25,20 @@ Context-First 通过三层机制降低这笔上下文税：
 | 层次 | 对应产物 | 提速目标 |
 | --- | --- | --- |
 | 结构层 | `skills/fast-ai-refactor/` | 通过业务上下文局部化，降低长期代码检索成本。 |
-| 导航层 | `skills/fast-ai-map/` | 缩短 Agent 初次找到相关文件前的冷启动时间。 |
 | 执行层 | `skills/fast-ai-code/` | 在找到上下文后，减少无关改动与返工回合。 |
 
 ## 快速开始
 
-1. 将 `skills/` 中平铺的五个技能目录复制到你的 Coding Agent 所使用的 Skill 目录。在本工作流仓库根目录执行以下命令；如需安装到其他项目，请将 `.claude/skills/` 替换为目标项目的技能发现目录：
+1. 将 `skills/` 中平铺的四个技能目录复制到你的 Coding Agent 所使用的 Skill 目录。在本工作流仓库根目录执行以下命令；如需安装到其他项目，请将 `.claude/skills/` 替换为目标项目的技能发现目录：
 
 ```bash
 mkdir -p .claude/skills
 cp -R skills/fast-ai skills/fast-ai-* .claude/skills/
 ```
 
-2. 显式要求 Agent 调用 `fast-ai-map` 创建 `PROJECT-MAP.md`。例如：
+2. 当仓库需要模块迁移、目录治理或跨文件重构时，调用 `fast-ai-refactor`。它会先分析、给出迁移计划，并在得到明确批准后才编辑实现文件。
 
-```text
-使用 fast-ai-map 为当前仓库生成一份精炼的 PROJECT-MAP.md。
-```
-
-该 Skill 会执行最小导航扫描并写入地图。`templates/PROJECT-MAP.md` 只用于你希望手工起草或维护地图时。
-
-3. 将生成的地图作为项目任务的首轮导航上下文；只有模块、入口或核心链路等高价值导航事实变化时，才再次调用 `fast-ai-map` 增量更新。
-
-4. 当仓库需要模块迁移、目录治理或跨文件重构时，调用 `fast-ai-refactor`。它会先分析、给出迁移计划，并在得到明确批准后才编辑实现文件。
-
-详见 [Skill 说明](skills/README.md)、[落地指南](docs/adoption.md) 和[脱敏示例](examples/task-management-web/README.md)。
+详见 [Skill 说明](skills/README.md) 和[落地指南](docs/adoption.md)。
 
 ## 不是要做什么
 
@@ -64,9 +51,7 @@ cp -R skills/fast-ai skills/fast-ai-* .claude/skills/
 
 ```text
 skills/       可安装的 Agent 工作流
-templates/    可直接复制的模板
 docs/         方法论文与落地指南
-examples/     脱敏的前后对照材料
 benchmarks/   案例研究与报告协议
 ```
 
@@ -78,9 +63,8 @@ benchmarks/   案例研究与报告协议
 
 ## 文档
 
-- [三层方法论](docs/methodology.md)
+- [两层方法论](docs/methodology.md)
 - [AI 友好代码组织](docs/ai-friendly-code-organization.md)
-- [项目地图与代码心智模型](docs/project-map-and-ai-codebase-mental-model.md)
 - [最小上下文的人机协同执行](docs/minimal-context-human-ai-coding.md)
 - [落地指南](docs/adoption.md)
 

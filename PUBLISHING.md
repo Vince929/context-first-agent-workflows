@@ -23,9 +23,9 @@ Suggested settings:
 
 1. Push this local repository.
 2. Open Discussions using the category plan in `.github/DISCUSSION_TEMPLATE.md`.
-3. Create a `v0.1.0` release that identifies the three skills as an experimental methodology, not a proven universal standard.
+3. Create a `v0.1.0` release that identifies the skill pack as an experimental methodology, not a proven universal standard.
 4. Publish a short announcement that leads with the problem: agents generate code quickly but lose time reaching the correct change because of context tax in existing repositories.
-5. Link the reference example and ask for counterexamples, agent adapters, and sanitized case studies.
+5. Ask for counterexamples, agent adapters, and sanitized case studies.
 
 ## Suggested launch post
 
@@ -34,9 +34,8 @@ I am publishing an experimental workflow for coding agents in existing repositor
 
 Coding agents are fast at generating code, but often slow at reaching the correct change. Before generation, they pay a context tax: finding the owning business module, tracing the active path, excluding irrelevant code, and determining what must be validated.
 
-Context-First aims to reduce that tax through three layers:
+Context-First aims to reduce that tax through two layers:
 - app + modules + tools for local business context;
-- PROJECT-MAP.md for cold-start navigation;
 - minimal-context execution where humans make decisions and agents make the smallest evidence-driven change.
 
 I am looking for counterexamples and sanitized case studies, especially across Python, Java/Kotlin, Go, Rust, and frontend monorepos.

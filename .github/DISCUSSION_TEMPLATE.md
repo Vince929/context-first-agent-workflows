@@ -15,5 +15,4 @@ Create these categories after publishing the repository:
 
 1. Is “three stable callers before extraction” a useful default, or should extraction be governed by another observable signal?
 2. Should cross-module contracts stay with their owning module, or is a dedicated contract layer ever justified?
-3. Which project-map facts can be automatically checked without turning the map into generated documentation?
-4. When should a coding agent run local validation automatically versus hand it to the target environment?
+3. When should a coding agent run local validation automatically versus hand it to the target environment?

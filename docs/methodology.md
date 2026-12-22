@@ -8,15 +8,14 @@ Coding agents can generate code quickly. In existing repositories, they often lo
 
 We call this pre-generation overhead the **context tax**. Broad search may eventually find code, but it also introduces unrelated modules, stale paths, tests, generated output, and similar names into the working context. The result is slower time-to-correct-change, larger change surfaces, and avoidable repair loops.
 
-This project treats reducing that tax as three connected engineering problems:
+This project treats reducing that tax as two connected engineering problems:
 
 ```text
 Structure: can a business request map directly to local code?
-Navigation: can an agent choose the first relevant files without scanning everything?
 Execution: can a person and an agent divide uncertain decisions from deterministic implementation?
 ```
 
-## The three layers
+## The two layers
 
 ### 1. Structure: `app + modules + tools`
 
@@ -32,13 +31,7 @@ A source root remains framework-specific. The architectural rule begins after en
 
 `modules/<capability>` keeps a business request's UI/API, state, rules, models, and private utilities close together. `app` owns startup, routes, platform facilities, global UI, and other non-business capabilities. `tools` keeps migration and operational code out of the runtime path.
 
-### 2. Navigation: `PROJECT-MAP.md`
-
-A compact project map is a semantic index for an unfamiliar repository. It records the application shape, actual entry points, stable modules, high-value platform dependencies, and one to three primary data paths. It is intentionally not a complete inventory.
-
-The map answers: *where should an agent start reading?* The source code answers: *what is true?*
-
-### 3. Execution: minimal context and minimal correct diffs
+### 2. Execution: minimal context and minimal correct diffs
 
 A human supplies goals, acceptance criteria, compatibility decisions, and real-environment evidence. An agent reads the target and direct dependencies, implements the smallest correct change, and hands target-environment validation back explicitly.
 
@@ -65,9 +58,8 @@ The methodology does not claim that a directory name makes an agent correct, or 
 
 ## Adoption order
 
-1. Create a short, accurate `PROJECT-MAP.md`.
-2. Apply the execution workflow to new local work.
-3. Identify one high-value module for a planned structural migration.
-4. Measure navigation, time-to-correct-change, repair loops, and validation outcomes before expanding the convention.
+1. Apply the execution workflow to new local work.
+2. Identify one high-value module for a planned structural migration.
+3. Measure time-to-first-relevant-file, time-to-correct-change, repair loops, and validation outcomes before expanding the convention.
 
-See the detailed papers for [structure](ai-friendly-code-organization.md), [navigation](project-map-and-ai-codebase-mental-model.md), and [execution](minimal-context-human-ai-coding.md).
+See the detailed papers for [structure](ai-friendly-code-organization.md) and [execution](minimal-context-human-ai-coding.md).

@@ -6,11 +6,10 @@
 
 Coding agents are already fast at generating code. In existing repositories, they are often slow at generating the *right* change. Before an agent writes code, it pays a **context tax**: finding the business module that owns a request, tracing the active path, excluding similar but irrelevant code, and determining what must be validated.
 
-Context-First reduces that context tax through three connected layers:
+Context-First reduces that context tax through two connected layers:
 
 1. **Structure** — `app + modules + tools` keeps business context local.
-2. **Navigation** — `PROJECT-MAP.md` provides a compact cold-start index.
-3. **Execution** — humans make decisions while agents implement minimal, evidence-driven changes.
+2. **Execution** — humans make decisions while agents implement minimal, evidence-driven changes.
 
 The goal is not to make models emit tokens faster. It is to help agents read **less irrelevant code**, make smaller correct changes, and reach real-environment validation with fewer avoidable search and repair loops.
 
@@ -18,7 +17,6 @@ The goal is not to make models emit tokens faster. It is to help agents read **l
 
 ```text
 User goal
-  -> PROJECT-MAP.md selects an entry point and business module
   -> app + modules + tools bounds the local code context
   -> minimal-context execution produces the smallest correct change
   -> real environment validation supplies evidence for the next iteration
@@ -27,33 +25,22 @@ User goal
 | Layer | Artifact | Acceleration target |
 | --- | --- | --- |
 | Structure | `skills/fast-ai-refactor/` | Reduce long-term context search cost by keeping a business request local. |
-| Navigation | `skills/fast-ai-map/` | Reduce cold-start time before an agent finds the first relevant files. |
 | Execution | `skills/fast-ai-code/` | Reduce unnecessary changes and repair loops after context is found. |
 
 ## Quick start
 
-1. Copy the five sibling skill folders into the skill directory used by your coding agent. Run this from the workflow repository root and replace `.claude/skills/` with your target project's discovery directory if needed:
+1. Copy the four sibling skill folders into the skill directory used by your coding agent. Run this from the workflow repository root and replace `.claude/skills/` with your target project's discovery directory if needed:
 
 ```bash
 mkdir -p .claude/skills
 cp -R skills/fast-ai skills/fast-ai-* .claude/skills/
 ```
 
-2. Ask your agent to invoke `fast-ai-map` explicitly to create `PROJECT-MAP.md`. For example:
+2. When a repository needs structural work, invoke `fast-ai-refactor`; it will analyze first, propose a migration plan, and wait for explicit approval before editing implementation files.
 
-```text
-Use fast-ai-map to generate a compact PROJECT-MAP.md for this repository.
-```
+3. When creating or revising a technical design, research report, conclusion, incident review, migration, or release document, invoke `fast-ai-doc`; it requires the first chapter to contain a summary, Markdown table, and Mermaid overview diagram.
 
-The skill performs the minimal navigation scan and writes the map. Use `templates/PROJECT-MAP.md` only when you want to draft or curate a map manually.
-
-3. Use the generated map as the first navigation step for project-specific work, and invoke `fast-ai-map` again only when high-value navigation facts change.
-
-4. When a repository needs structural work, invoke `fast-ai-refactor`; it will analyze first, propose a migration plan, and wait for explicit approval before editing implementation files.
-
-5. When creating or revising a technical design, research report, conclusion, incident review, migration, or release document, invoke `fast-ai-doc`; it requires the first chapter to contain a summary, Markdown table, and Mermaid overview diagram.
-
-See [Skills](skills/README.md), [adoption guidance](docs/adoption.md), and the [reference example](examples/task-management-web/README.md).
+See [Skills](skills/README.md) and [adoption guidance](docs/adoption.md).
 
 ## Human-readable documents
 
@@ -71,9 +58,7 @@ The skill pack also includes `fast-ai-doc` for technical designs, research repor
 
 ```text
 skills/       Agent-installable workflows
-templates/    Copyable starting points
 docs/         Method papers and adoption guidance
-examples/     Sanitized before/after reference material
 benchmarks/   Case-study protocol and reporting template
 ```
 
@@ -93,9 +78,8 @@ Use [GitHub Discussions](../../discussions) for design questions and [Issues](..
 
 ## Documentation
 
-- [The three-layer methodology](docs/methodology.md)
+- [The two-layer methodology](docs/methodology.md)
 - [AI-friendly codebase structure](docs/ai-friendly-code-organization.md)
-- [Project maps and codebase mental models](docs/project-map-and-ai-codebase-mental-model.md)
 - [Minimal-context human-agent execution](docs/minimal-context-human-ai-coding.md)
 - [Adoption guide](docs/adoption.md)
 

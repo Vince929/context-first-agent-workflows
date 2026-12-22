@@ -14,7 +14,7 @@ Thank you for helping test and improve Context-First Agent Workflows.
 2. **Agent adapters** that preserve the intent of the skills for another coding-agent platform.
 3. **Clarifications and corrections** to guidance that is ambiguous or too rigid.
 4. **Examples** of module boundaries, public contracts, or validation handoff.
-5. **Counterexamples** where `app + modules + tools`, project maps, or minimal-context execution need qualification.
+5. **Counterexamples** where `app + modules + tools` or minimal-context execution need qualification.
 
 ## Proposing a change
 
@@ -25,7 +25,7 @@ For changes to skill behavior, structural rules, or the methodology:
 1. Open a Discussion or Issue describing the problem, task type, ecosystem, and observed failure mode.
 2. State the proposed rule change and its trade-offs.
 3. Include a sanitized code sketch or case study when possible.
-4. Keep the proposed change compatible with the core separation of structure, navigation, and execution unless there is evidence that the separation itself is flawed.
+4. Keep the proposed change compatible with the core separation of structure and execution unless there is evidence that the separation itself is flawed.
 
 ## Pull request guidance
 
